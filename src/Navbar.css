@@ -334,48 +334,102 @@
 }
 
 /* ========================================
-   RESPONSIVE
+   RESPONSIVE — NAVBAR INFERIOR
 ======================================== */
 
 @media (max-width: 800px) {
-    .sidebar {
-        width: 70px;
-        padding: 22px 10px;
-        align-items: center;
-    }
 
-    .sidebar-header {
-        flex-direction: column;
-        gap: 20px;
-        align-items: center;
-    }
+    /* Barra de navegación inferior */
+    .sidebar,
+    .sidebar.collapsed {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
 
-    .brand {
+        width: 100%;
+        height: 68px;
+        padding: 8px 12px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
         justify-content: center;
+
+        box-sizing: border-box;
+        border-right: none;
+        border-top: 1px solid var(--nav-border);
+
+        z-index: 1000;
     }
 
-    .brand > span:last-child,
-    .nav-label,
-    .nav-links a span,
-    .sidebar-bottom span {
+    /* Brillo horizontal superior */
+    .sidebar::before {
+        top: 0;
+        left: 15%;
+        right: auto;
+
+        width: 70%;
+        height: 1px;
+
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--nav-glow-1),
+            var(--nav-glow-2),
+            transparent
+        );
+
+        box-shadow: 0 0 8px var(--nav-glow-shadow);
+    }
+
+    /* Ocultar elementos exclusivos del sidebar */
+    .sidebar-header,
+    .separator,
+    .nav-label {
         display: none;
     }
 
+    /* Navegación horizontal */
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+
+        width: 100%;
+        margin: 0;
+        gap: 4px;
+    }
+
     .nav-links a {
+        flex: 1;
+        display: flex;
         justify-content: center;
-        padding: 13px;
+        align-items: center;
+
+        padding: 12px 8px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
     }
 
-    .sidebar-bottom {
-        justify-content: center;
-        padding: 14px 0;
+    /* Elemento activo */
+    .nav-links a.active {
+        border-left: none;
+        border-bottom: 3px solid var(--nav-link-active-border);
     }
 
-    .main-area {
-        margin-left: 70px;
+    /* Solo iconos en móvil */
+    .nav-links a span {
+        display: none;
     }
 
+    /* Contenido principal */
+    .main-area,
     .main-area.expanded {
-        margin-left: 70px;
+        margin-left: 0;
+        padding-bottom: 85px;
     }
+
 }

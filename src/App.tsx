@@ -15,7 +15,7 @@ export default function App() {
   const [stats, setStats] = useState<StudyStats>(loadStats);
   const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   const isDark = theme === "dark";
   const toggleTheme = () => {

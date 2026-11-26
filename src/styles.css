@@ -402,10 +402,10 @@ select {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* --- Responsive global --- */
 @media (max-width: 800px) {
-  .main-area {
-    margin-left: 70px;
+  .main-area,
+  .main-area.expanded {
+    margin-left: 0;
   }
 
   .topbar {
@@ -413,7 +413,7 @@ select {
   }
 
   .page-content {
-    padding: 30px 22px 55px;
+    padding: 30px 22px 85px;
   }
 
   .stats-grid {

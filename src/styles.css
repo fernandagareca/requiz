@@ -166,6 +166,7 @@ body {
   min-height: 100vh;
   background: var(--bg-solid);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 button, input, textarea, select {

@@ -297,13 +297,6 @@
 }
 
 
-/* --- Botón comprobar --- */
-.check-button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 13px;
-}
-
 /* --- Feedback --- */
 .feedback {
   display: flex;

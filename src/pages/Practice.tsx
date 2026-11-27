@@ -69,17 +69,13 @@ export default function Practice({ quizzes, onStats }: Props) {
   }
 
   // Comprobar respuesta
-  function check() {
-    if (!answer.trim() || feedback) return;
-
+  function check(option :any) {
+    if (feedback) return;
+    setAnswer(option)
     const question = currentQuiz.questions[index];
     const total = currentQuiz.questions.length;
 
-    const isCorrect =
-      question.type === "text"
-        ? answer.trim().toLowerCase() ===
-          question.correctAnswer.trim().toLowerCase()
-        : answer === question.correctAnswer;
+    const isCorrect = option  === question.correctAnswer;
 
     // ACIERTO
     if (isCorrect) {
@@ -262,22 +258,7 @@ export default function Practice({ quizzes, onStats }: Props) {
         {/* Enunciado */}
         <h2>{question.statement}</h2>
 
-        {/* Respuestas */}
-        {question.type === "text" ? (
-          <input
-            className="answer-input"
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                check();
-              }
-            }}
-            placeholder="Escribí tu respuesta..."
-            disabled={!!feedback}
-          />
-        ) : (
-          <div className="answer-options">
+        <div className="answer-options">
             {(question.type === "boolean"
               ? ["Verdadero", "Falso"]
               : question.options.filter((o) => o.trim())
@@ -295,7 +276,7 @@ export default function Practice({ quizzes, onStats }: Props) {
                       : ""
                   }
                 `}
-                onClick={() => setAnswer(option)}
+                onClick={() => check(option)}
               >
                 <span className="answer-letter">
                   {question.type === "boolean"
@@ -313,7 +294,6 @@ export default function Practice({ quizzes, onStats }: Props) {
               </button>
             ))}
           </div>
-        )}
 
         {/* Retroalimentación */}
         {feedback === "wrong" && (
@@ -332,15 +312,6 @@ export default function Practice({ quizzes, onStats }: Props) {
             <strong>¡Correcto!</strong>
           </div>
         )}
-
-        {/* Botón de comprobación */}
-        <button
-          className="button button-primary check-button"
-          disabled={!answer.trim() || !!feedback}
-          onClick={check}
-        >
-          Comprobar respuesta
-        </button>
       </section>
 
       {/* Errores de la sesión */}

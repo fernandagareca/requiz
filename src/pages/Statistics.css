@@ -20,7 +20,7 @@
 /* --- Grid de tarjetas --- */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 14px;
 }
 
@@ -72,4 +72,163 @@
   line-height: 1.7;
   color: var(--muted);
   margin: 0;
+}
+
+/* --- Selector de cuestionario --- */
+.stats-scope {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* --- Secciones de detalle --- */
+.stats-section {
+  margin-top: 18px;
+  padding: 22px;
+}
+
+.stats-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 15px Manrope, sans-serif;
+  margin: 0 0 16px;
+}
+
+.stats-section h3 svg {
+  color: var(--accent);
+}
+
+.stats-empty {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Barras --- */
+.bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--progress-track-bg, #292D42);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #40dbe0, #8a2be2);
+}
+
+.bar-fill.bar-danger {
+  background: linear-gradient(90deg, #e9a09a, var(--danger));
+}
+
+/* --- Ranking de preguntas con más errores --- */
+.hardest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.hardest-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.hardest-rank {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--stats-icon-bg);
+  color: var(--accent);
+  font: 700 12px Manrope, sans-serif;
+}
+
+.hardest-body {
+  min-width: 0;
+}
+
+.hardest-body strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hardest-body small,
+.hardest-count small,
+.quiz-stat-list small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.hardest-count {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hardest-count strong {
+  display: block;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* --- Resumen por cuestionario --- */
+.quiz-stat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-stat-list button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.quiz-stat-list button:hover {
+  border-color: var(--accent);
+}
+
+.quiz-stat-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.quiz-stat-head span {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .hardest-list li {
+    grid-template-columns: 28px 1fr;
+  }
+  .hardest-count {
+    grid-column: 2;
+    text-align: left;
+  }
 }

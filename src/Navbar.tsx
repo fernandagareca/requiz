@@ -2,9 +2,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
-  BookOpen,
   ChartNoAxesColumn,
   ChevronsLeft,
+  Folder,
   Plus} from 'lucide-react';
 
 import './Navbar.css';
@@ -40,9 +40,9 @@ export const Navbar = ({ sidebarCollapsed, setSidebarCollapsed }: Props) => {
       <p className="nav-label">GENERAL</p>
 
       <nav className="nav-links">
-        <NavLink to="/" end title="Mis cuestionarios">
-          <BookOpen size={19} />
-          <span>Mis cuestionarios</span>
+        <NavLink to="/subjects" title="Materias">
+          <Folder size={19} />
+          <span>Materias</span>
         </NavLink>
 
         <NavLink to="/create" title="Crear cuestionario">

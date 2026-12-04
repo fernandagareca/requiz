@@ -125,12 +125,77 @@
    PRACTICE
    ============================================================ */
 
-/* --- Layout de práctica --- */
-.practice-wrap {
-  max-width: 720px;
-  margin: 0 auto;
+/* ============================================================
+   MODAL GENÉRICO (overlay + panel)
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  animation: overlay-in 0.2s ease;
+  overflow-y: auto; /* por si el panel es alto en móvil */
 }
 
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* El panel del modal: reutiliza el look de .practice-wrap */
+.practice-wrap.modal-panel {
+  position: relative;   /* para posicionar la X */
+  margin: 0;            /* el overlay ya lo centra */
+  max-width: 490px;
+  width: 100%;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+   background:
+        radial-gradient(
+            circle at 50% 0%,
+            var(--confirm-modal-glow),
+            transparent 55%
+        ),
+        var(--panel);
+
+    border: 1px solid var(--confirm-modal-border);
+    padding: 30px;
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px var(--confirm-modal-shadow),
+        inset 0 1px var(--confirm-modal-inset);
+
+    animation: modal-in 0.25s ease;
+}
+
+/* Botón de cerrar (si no lo tenés ya definido) */
+.practice-wrap.modal-panel .confirm-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.practice-wrap.modal-panel .confirm-close:hover {
+  background: var(--answer-hover-bg);
+  color: var(--text);
+}
 .practice-heading {
   text-align: center;
   margin: 15px 0 35px;
@@ -475,4 +540,116 @@
   color: var(--streak-icon-color);
   filter: drop-shadow(0 0 6px var(--streak-icon-glow));
   animation: flamePulse 1.8s ease-in-out infinite;
+}
+/* ============================================================
+   SELECTOR DE MODO
+   ============================================================ */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.mode-card {
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: transform .2s, border-color .2s, background .2s;
+}
+
+.mode-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-dark);
+}
+
+.mode-card h3 {
+  font: 700 17px Manrope, sans-serif;
+  margin: 0;
+}
+
+.mode-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+.mode-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--completion-icon-bg);
+  color: var(--accent);
+}
+
+.mode-icon-fire {
+  color: #f2a46b;
+}
+
+/* ============================================================
+   MODO NORMAL
+   ============================================================ */
+.wrong-feedback + .next-button,
+.next-button {
+  margin: 18px 0 0 auto;
+  padding: 11px 18px;
+}
+
+.answer-option.is-wrong {
+  border-color: var(--practice-card-wrong-border);
+  background: var(--feedback-wrong-bg);
+  color: var(--feedback-wrong-color);
+}
+
+.missed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.missed-list li {
+  display: grid;
+  gap: 3px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--feedback-wrong-bg);
+  border: 1px solid var(--practice-card-wrong-border);
+}
+
+.missed-list strong {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.missed-list span {
+  font-size: 11px;
+  color: var(--feedback-correct-color);
+}
+
+.completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 620px) {
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -523,6 +523,9 @@ a {
 }
 
 .quiz-card h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font: 700 16px Manrope, sans-serif;
   margin: 18px 0 6px;
 }
@@ -532,6 +535,9 @@ a {
   color: var(--muted);
   min-height: 18px;
   margin: 0;
+  white-space:nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .quiz-meta {
@@ -837,4 +843,16 @@ select {
   .quiz-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Etiqueta de materia en la tarjeta de cuestionario */
+.subject-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(164, 146, 255, 0.14);
 }

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ClipboardList, Info, Plus, Save } from "lucide-react";
 
 import Card from "./Card";
-import type { Question, QuestionType } from "../../types";
+import type { Question, QuestionType, Section } from "../../types";
 
 interface Props {
   questions: Question[];
@@ -12,6 +12,9 @@ interface Props {
   setTitle: React.Dispatch<React.SetStateAction<string>>;
   description: string;
   setDescription: React.Dispatch<React.SetStateAction<string>>;
+  sections: Section[];
+  sectionId: string;
+  setSectionId: React.Dispatch<React.SetStateAction<string>>;
   submit: () => void;
 }
 // Crear una pregunta vací
@@ -30,6 +33,9 @@ export const Form = ({
   setTitle,
   description,
   setDescription,
+  sections,
+  sectionId,
+  setSectionId,
   submit,
 }: Props) => {
   const navigate = useNavigate();
@@ -93,6 +99,21 @@ export const Form = ({
             placeholder="¿Qué temas incluye este cuestionario?"
             rows={3}
           />
+        </label>
+
+        <label>
+          Materia <span className="muted">(opcional)</span>
+          <select
+            value={sectionId}
+            onChange={(e) => setSectionId(e.target.value)}
+          >
+            <option value="">Sin materia</option>
+            {sections.map((section) => (
+              <option key={section.id} value={section.id}>
+                {section.name}
+              </option>
+            ))}
+          </select>
         </label>
       </section>
 

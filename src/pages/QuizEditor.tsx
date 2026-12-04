@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, FileText, Pencil } from "lucide-react";
-import type { Question, Quiz } from "../types";
+import type { Question, Quiz, Section } from "../types";
 
 import "./QuizEditor.css";
 import { Form } from "../components/editor/Form";
@@ -10,6 +10,7 @@ import {ImportPanel} from "../components/editor/ImportPanel";
 
 interface Props {
   quizzes?: Quiz[];
+  sections?: Section[];
   onSave: (quiz: Quiz) => void;
 }
 // Crear una pregunta vací
@@ -23,11 +24,12 @@ const newQuestion = (): Question => ({
 });
 type Mode = "manual" | "import";
 
-export const QuizEditor = ({ quizzes = [], onSave }: Props) => {
+export const QuizEditor = ({ quizzes = [], sections = [], onSave }: Props) => {
 
   // Navegación y parámetros
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   // Buscar cuestionario existente
   const existing = quizzes.find((quiz) => quiz.id === id);
   // Estados del formulario
@@ -35,6 +37,12 @@ export const QuizEditor = ({ quizzes = [], onSave }: Props) => {
   const [description, setDescription] = useState(existing?.description ?? "");
   const [questions, setQuestions] = useState<Question[]>(
     existing?.questions ?? [newQuestion()]
+  );
+  // Al crear desde una sección (?section=id) queda preseleccionada
+  const initialSection =
+    existing?.sectionId ?? searchParams.get("section") ?? "";
+  const [sectionId, setSectionId] = useState(
+    sections.some((s) => s.id === initialSection) ? initialSection : ""
   );
   const [mode, setMode] = useState<Mode>("manual");
   // Verificar si existe el cuestionario
@@ -69,6 +77,7 @@ export const QuizEditor = ({ quizzes = [], onSave }: Props) => {
       title: title.trim(),
       description: description.trim(),
       questions,
+      sectionId: sectionId || undefined,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     });
@@ -123,6 +132,9 @@ export const QuizEditor = ({ quizzes = [], onSave }: Props) => {
           setDescription={setDescription}
           questions={questions}
           setQuestions={setQuestions}
+          sections={sections}
+          sectionId={sectionId}
+          setSectionId={setSectionId}
           submit={submit}
         />
       )}
